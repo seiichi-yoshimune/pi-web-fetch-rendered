@@ -1,0 +1,45 @@
+# SearXNG configuration tuned for local AI agent search (Pi via rpiv-web-tools).
+# Keeps only verified, non-CAPTCHA, clean-URL web engines for fast responses and low RAM.
+use_default_settings:
+  engines:
+    keep_only:
+      - duckduckgo
+      - yahoo
+
+general:
+  instance_name: "Local SearXNG"
+  enable_metrics: false
+
+server:
+  # Replace before starting: openssl rand -hex 32
+  secret_key: "REPLACE_WITH_64_HEX_CHARS"
+  base_url: http://127.0.0.1:8989/
+  limiter: false          # bot protection needs Valkey; not wanted for a localhost-only API
+  public_instance: false
+  image_proxy: false
+
+search:
+  formats:
+    - html
+    - json                # required: rpiv-web-tools uses the JSON API
+  safe_search: 0
+  default_lang: "en-US"
+  autocomplete: ""
+
+outgoing:
+  request_timeout: 3.5
+  max_request_timeout: 6.0
+  pool_connections: 24
+  pool_maxsize: 12
+  enable_http2: true
+
+valkey:
+  url: false              # no Valkey/Redis sidecar for a single-user local instance
+
+engines:
+  - name: duckduckgo
+    disabled: false
+    weight: 1.0
+  - name: yahoo
+    disabled: false
+    weight: 1.0
