@@ -25,6 +25,7 @@
       "./extensions/web-fetch-rendered/index.ts"
     ]
   },
+  "publishConfig": { "access": "public" },
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": "*",
     "typebox": "*"
