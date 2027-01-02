@@ -1,10 +1,10 @@
 {
-  "name": "pi-web-fetch-rendered",
+  "name": "@__seiichi__/pi-web-fetch-rendered",
   "version": "0.1.0",
   "description": "Pi extension providing a local headless-browser web_fetch_rendered tool for JavaScript-heavy sites, plus a hardened local SearXNG setup guide.",
   "type": "module",
   "license": "MIT",
-  "author": "Seiichi Yoshimune",
+  "author": "__seiichi__",
   "keywords": [
     "pi-package",
     "pi-extension",
@@ -14,7 +14,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/seiichi-yoshimune/pi-web-fetch-rendered.git"
+    "url": "git+https://github.com/seiichi-yoshimune/pi-web-fetch-rendered.git"
   },
   "homepage": "https://github.com/seiichi-yoshimune/pi-web-fetch-rendered#readme",
   "bugs": {
@@ -25,7 +25,9 @@
       "./extensions/web-fetch-rendered/index.ts"
     ]
   },
-  "publishConfig": { "access": "public" },
+  "publishConfig": {
+    "access": "public"
+  },
   "peerDependencies": {
     "@earendil-works/pi-coding-agent": "*",
     "typebox": "*"
